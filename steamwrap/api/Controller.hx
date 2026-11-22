@@ -439,6 +439,18 @@ class Controller {
 	}
 
 	/**
+	 * The ESteamInputType value of a controller (1 Steam Controller, 2 Xbox 360, 3 Xbox One, 5 PS4, 10 Switch Pro,
+	 * 13 PS5, 14 Steam Deck...), as AIR's FRESteamWorks gives it: 0 when it is unknown or not connected.
+	 *
+	 * @param	index	handle received from getConnectedControllers()
+	 */
+	public function getInputTypeValueForControllerIndex(index:Int):Int {
+		if (!active)
+			return 0;
+		return SteamWrap_GetInputTypeValueForControllerIndex(index);
+	}
+
+	/**
 	 * Returns the current state of the supplied analog game action
 	 * 
 	 * @param	controller	handle received from getConnectedControllers()
@@ -506,6 +518,7 @@ class Controller {
 	private var SteamWrap_GetControllerForGamepadIndex:Dynamic;
 	// private var SteamWrap_GetGamepadIndexForController:Dynamic;
 	private var SteamWrap_GetInputTypeForControllerIndex:Dynamic;
+	private var SteamWrap_GetInputTypeValueForControllerIndex:Dynamic;
 	private var SteamWrap_GetDigitalActionOrigins:Dynamic;
 	private var SteamWrap_GetEnteredGamepadTextInput:Dynamic;
 	private var SteamWrap_GetAnalogActionOrigins:Dynamic;
@@ -568,6 +581,7 @@ class Controller {
 			// SteamWrap_GetGamepadIndexForController = Loader.loadRaw("SteamWrap_GetGamepadIndexForController", 1);
 			SteamWrap_GetControllerForGamepadIndex = Loader.loadRaw("SteamWrap_GetControllerForGamepadIndex", 1);
 			SteamWrap_GetInputTypeForControllerIndex = Loader.loadRaw("SteamWrap_GetInputTypeForControllerIndex", 1);
+			SteamWrap_GetInputTypeValueForControllerIndex = Loader.loadRaw("SteamWrap_GetInputTypeValueForControllerIndex", 1);
 			SteamWrap_GetDigitalActionOrigins = Loader.loadRaw("SteamWrap_GetDigitalActionOrigins", 3);
 			SteamWrap_GetEnteredGamepadTextInput = Loader.loadRaw("SteamWrap_GetEnteredGamepadTextInput", 0);
 			SteamWrap_GetAnalogActionOrigins = Loader.loadRaw("SteamWrap_GetAnalogActionOrigins", 3);

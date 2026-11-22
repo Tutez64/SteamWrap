@@ -3563,6 +3563,23 @@ DEFINE_PRIME4(SteamWrap_SendP2PPacket);*/
 	DEFINE_PRIM(SteamWrap_GetInputTypeForControllerIndex, 1);
 
 	//-----------------------------------------------------------------------------------------------------------
+	// The ESteamInputType value of a controller, from its index in GetConnectedControllers, as AIR's
+	// FRESteamWorks GetInputTypeForHandle returns it; k_ESteamInputType_Unknown (0) for no controller.
+	value SteamWrap_GetInputTypeValueForControllerIndex(value index)
+	{
+		if (!val_is_int(index))
+			return alloc_int(k_ESteamInputType_Unknown);
+
+		InputHandle_t inputHandle = mapControllers.get(val_int(index));
+
+		if (inputHandle == 0)
+			return alloc_int(k_ESteamInputType_Unknown);
+
+		return alloc_int(SteamInput()->GetInputTypeForHandle(inputHandle));
+	}
+	DEFINE_PRIM(SteamWrap_GetInputTypeValueForControllerIndex, 1);
+
+	//-----------------------------------------------------------------------------------------------------------
 	int SteamWrap_GetActionSetHandle(const char *actionSetName)
 	{
 
