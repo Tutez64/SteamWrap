@@ -190,6 +190,7 @@ class Steam {
 			SteamWrap_GetAuthTicketForWebApiResultHexString = Loader.loadRaw("SteamWrap_GetAuthTicketForWebApiResultHexString", 0);
 			SteamWrap_CancelAuthTicket = Loader.loadRaw("SteamWrap_CancelAuthTicket", 1);
 			SteamWrap_GetAppID = Loader.loadRaw("SteamWrap_GetAppID", 0);
+			SteamWrap_BLoggedOn = Loader.loadRaw("SteamWrap_BLoggedOn", 0);
 			SteamWrap_BIsAppInstalled = Loader.loadRaw("SteamWrap_BIsAppInstalled", 1);
 			SteamWrap_BIsDlcInstalled = Loader.loadRaw("SteamWrap_BIsDlcInstalled", 1);
 		} catch (e:Dynamic) {
@@ -501,6 +502,13 @@ class Steam {
 		var val = SteamWrap_GetStat(id);
 		report("getStat", [id], val != 0);
 		return val;
+	}
+
+	/**
+	 * Whether Steam is logged on to its servers. Steam is active, and knows the user, before it is, as just after the computer starts.
+	 */
+	public static function isLoggedOn():Bool {
+		return active && SteamWrap_BLoggedOn();
 	}
 
 	public static function getSteamID():String {
@@ -1033,6 +1041,7 @@ class Steam {
 	private static var SteamWrap_GetAuthTicketForWebApiResultHexString:Void->String;
 	private static var SteamWrap_CancelAuthTicket:Int->Bool;
 	private static var SteamWrap_GetAppID:Void->Int;
+	private static var SteamWrap_BLoggedOn:Void->Bool;
 	private static var SteamWrap_BIsAppInstalled:Dynamic;
 	private static var SteamWrap_BIsDlcInstalled:Dynamic;
 }

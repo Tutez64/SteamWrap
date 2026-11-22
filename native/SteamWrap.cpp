@@ -965,9 +965,11 @@ extern "C"
 {
 
 	//-----------------------------------------------------------------------------------------------------------
+	// Not BLoggedOn: Steam answers while it is not logged on to its servers yet, as just after the computer starts,
+	// from what it knows (user, name, app, cached stats) or once it is logged on (web API ticket).
 	static bool CheckInit()
 	{
-		return SteamUser() && SteamUser()->BLoggedOn() && SteamUserStats() && (s_callbackHandler != 0) && (g_eventHandler != 0);
+		return SteamUser() && SteamUserStats() && (s_callbackHandler != 0) && (g_eventHandler != 0);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------
@@ -1766,6 +1768,13 @@ extern "C"
 		return alloc_bool(result);
 	}
 	DEFINE_PRIM(SteamWrap_BIsDlcInstalled, 1);
+
+	//-----------------------------------------------------------------------------------------------------------
+	value SteamWrap_BLoggedOn()
+	{
+		return alloc_bool(CheckInit() && SteamUser()->BLoggedOn());
+	}
+	DEFINE_PRIM(SteamWrap_BLoggedOn, 0);
 
 	//-----------------------------------------------------------------------------------------------------------
 	value SteamWrap_GetSteamID()
