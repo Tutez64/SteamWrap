@@ -67,6 +67,10 @@
 		<flag value="-Wl,-rpath,$ORIGIN/:/lib:/usr/lib" />
 	</target>
 
+	<!-- libsteam_api.so beside steamwrap.ndll, which loads it from its own folder, for include.xml to declare -->
+	<copyFile name="libsteam_api.so" from="lib/linux64" toolId="dll" if="linux HXCPP_M64" />
+	<copyFile name="libsteam_api.so" from="lib/linux32" toolId="dll" if="linux HXCPP_M32" />
+
 	<target id="default">
 		<target id="NDLL" />
 	</target>
