@@ -1,14 +1,7 @@
-#/bin/bash
-
-
-ls
-cd Documents/GitHub/SteamWrap/
-ls
+#!/bin/bash
 
 # build native ndll
-cd native
-
-pwd
+cd "$(dirname "$0")/native"
 
 # removes old builds, just to be safe
 rm -rf obj
